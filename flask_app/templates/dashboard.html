@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Leak Detection Dashboard</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 30px;
+    }
+    table {
+      width: 95%;
+      margin: auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #1565c0;
+      color: #fff;
+      font-size: 16px;
+    }
+    tr:hover {
+      background: #e3f2fd;
+    }
+    img {
+      width: 160px;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.2);
+    }
+    .percent.low {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+    .percent.medium {
+      color: #ff9800;
+      font-weight: bold;
+    }
+    .percent.high {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    .links {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .links a {
+      color: #1565c0;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Oil Leak Detection Dashboard</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Leak %</th>
+        <th>Detected Image</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row[0] }}</td>
+        <td class="percent {% if row[1] < 5 %}low{% elif row[1] < 15 %}medium{% else %}high{% endif %}">
+          {{ "%.2f"|format(row[1]) }}%
+        </td>
+        <td><img src="{{ url_for('static', filename=row[2]) }}" alt="Leak Result"></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="links">
+    <a href="/">⬅ Back to Upload</a> |
+    <a href="/live">📹 Live Detection</a>
+  </div>
+</body>
+</html>

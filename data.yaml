@@ -1,0 +1,6 @@
+train: C:/Users/chira/OneDrive/Desktop/OILLEAK_DATASET/train/images
+val: C:/Users/chira/OneDrive/Desktop/OILLEAK_DATASET/test/images
+test: C:/Users/chira/OneDrive/Desktop/OILLEAK_DATASET/test/images
+
+nc: 1
+names: ['oil_leak']

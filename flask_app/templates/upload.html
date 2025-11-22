@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Oil Leak Detection - Jawaharlal Nehru New College of Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #172746;
+    color: #ffffff;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 14px 48px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  .logo { font-size: 1.5rem; font-weight: 800; color: #0050FF; }
+  nav { display: flex; gap: 26px; }
+  nav a {
+    text-decoration: none; color: #000000;
+    font-weight: 600; font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+  nav a:hover { color: #0050FF; }
+  .auth-buttons { display: flex; gap: 14px; }
+  .auth-buttons button {
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 0.95rem; padding: 8px 20px;
+    border-radius: 24px; cursor: pointer;
+    border: 1.8px solid #0050FF; background: transparent;
+    color: #0050FF; transition: all 0.3s ease;
+  }
+  .auth-buttons .sign-up {
+    background: #0050FF; border: none; color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0,80,255,0.4);
+  }
+  .auth-buttons button:hover { background: #0050FF; color: white; }
+  .college-header {
+    text-align: center;
+    background: #0f1c30;
+    padding: 90px 10px 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .college-header h1 { margin: 0; font-size: 1.7rem; font-weight: 700; color: #ffffff; }
+  .college-header h2 { margin: 4px 0 0 0; font-size: 1.1rem; font-weight: 600; color: #b0d4ff; }
+  .project-title {
+    margin: 6px 0 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+  main {
+    display: flex; justify-content: center; align-items: center;
+    min-height: calc(100vh - 250px); padding: 40px;
+  }
+  .split-container {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 50px; width: 100%; max-width: 1200px;
+  }
+  .quote-section { flex: 1; text-align: left; padding-right: 40px; }
+  .quote-section h1 { font-size: 2rem; font-weight: 700; line-height: 1.4; color: #ffffff; margin-bottom: 20px; }
+  .quote-section p { font-size: 1.05rem; line-height: 1.6; color: #ffffff; max-width: 500px; }
+  .decor-line { width: 80px; height: 4px; background: #80c0ff; margin: 20px 0; border-radius: 2px; }
+  .quote-section .tagline { font-style: italic; font-weight: 600; color: #cce7ff; }
+  .card {
+    background: #ffffff; padding: 48px; max-width: 480px; width: 100%;
+    border-radius: 20px; box-shadow: 0 16px 32px rgba(0,0,0,0.3);
+    text-align: center; color: #003366;
+  }
+  .card h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 28px; color: #004080; }
+  .file-input-wrapper { position: relative; margin-bottom: 34px; }
+  input[type="file"] {
+    width: 100%; padding: 12px; border: 2px dashed #0177b7;
+    border-radius: 12px; cursor: pointer; font-size: 1rem;
+    color: #004080; background: #f0f8ff;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  input[type="file"]:hover { background: #e3f2fd; border-color: #005c91; }
+  button.upload-btn {
+    width: 100%; background-color: #0056b3; color: white;
+    border: none; padding: 14px 0; border-radius: 12px;
+    font-size: 1.1rem; cursor: pointer; font-weight: 600;
+    box-shadow: 0 5px 14px rgba(0,86,179,0.7);
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  button.upload-btn:hover { background-color: #003d80; box-shadow: 0 7px 22px rgba(0,61,128,0.9); }
+  .partners-section {
+    background: #DFE6F2; padding: 40px 0; text-align: center;
+  }
+  .partners-section h3 { color: #003366; font-weight: 700; font-size: 1.5rem; margin-bottom: 24px; }
+  .partners-logos {
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 120px;
+    
+  }
+  .partners-logos img {
+    height: 60px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+  }
+  .partners-logos img:hover { transform: scale(1.1); }
+  .oilai-bottom {
+    background: #ffffff;
+    color: #172746;
+    padding: 70px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .oilai-bottom img { width: 420px; border-radius: 12px; }
+  .oilai-bottom-text { flex: 1; max-width: 600px; }
+  .oilai-bottom-text h2 { color: #0050FF; font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+  .oilai-bottom-text p { font-size: 1.1rem; line-height: 1.6; color: #172746; }
+  .oilai-buttons { margin-top: 25px; display: flex; flex-direction: column; gap: 14px; }
+  .oilai-buttons button {
+    background: #0050FF; color: white; border: none;
+    padding: 14px 28px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  .oilai-buttons button:hover {
+    transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,80,255,0.4);
+  }
+  .stats-section {
+    background: #172746;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .stats-section h1 { font-size: 2.5rem; color: #0050FF; margin-bottom: 8px; }
+  .stats-section p { color: #cce7ff; font-size: 1.1rem; }
+  .user-avatars {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 15px; margin: 40px 0;
+  }
+  .user-avatars img {
+    width: 70px; height: 70px; border-radius: 50%;
+    border: 3px solid #0050FF; object-fit: cover;
+  }
+  .testimonial {
+    max-width: 800px; margin: 0 auto; background: #DFE6F2;
+    color: #172746; padding: 30px 40px; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 1rem;
+  }
+  .testimonial strong { color: #0050FF; }
+
+  /* ===== CARD LAYOUT FOR GUIDED & DEVELOPED BY ===== */
+ .team-section {
+   background: #DFE6F2;
+   padding: 70px 20px;
+   color: #172746;
+   text-align: center;
+  }
+
+/* Title Centered */
+ .team-title {
+   font-size: 2rem;
+   font-weight: 800;
+   margin-bottom: 30px;
+   color: #172746;
+  }
+
+/* Developed By → 4 Cards → 2×2 Grid */
+ .dev-grid {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 60px 80px;
+   max-width: 900px;
+   margin: 0 auto 80px auto;
+  }
+
+/* GUIDED BY: Fix alignment for 2 cards centered */
+ .guide-row {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 60px 80px;
+   max-width: 900px;
+   margin: 0 auto;
+   margin-top: 40px;
+  }
+
+
+/* Card Design (same size for both sections) */
+ .profile-card {
+   background: #fff;
+   border-radius: 18px;
+   box-shadow: 0 6px 32px rgba(0,0,0,0.13);
+   padding: 36px 28px;
+   width: 100%;
+   max-width: 320px;
+   min-height: 300px;
+   text-align: center;
+   transition: 0.2s;
+  }
+
+ .profile-card:hover {
+   transform: translateY(-6px) scale(1.03);
+   box-shadow: 0 14px 38px rgba(0,80,255,0.18);
+  }
+
+ .profile-img {
+   width: 110px;
+   height: 110px;
+   border-radius: 50%;
+   object-fit: cover;
+   border: 5px solid #b9defb;
+   margin-bottom: 20px;
+  }
+
+ .profile-name {
+   font-size: 1.2rem;
+   font-weight: 800;
+   color: #0050FF;
+  }
+
+ .profile-role {
+   font-weight: 700;
+   color: #193045;
+   margin-top: 5px;
+  }
+
+ .profile-desc {
+   color: #525252;
+   margin-top: 6px;
+  }
+
+ @media (max-width: 640px) {
+   .dev-grid { grid-template-columns: 1fr; }
+   .guide-row { grid-template-columns: 1fr; }
+  }
+
+  /* Footer remains the same */
+  footer {
+    background: #0f1c30; color: #b0d4ff;
+    display: flex; justify-content: space-around;
+    flex-wrap: wrap; padding: 40px 20px; text-align: left;
+  }
+  footer h4 { color: #ffffff; margin-bottom: 10px; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer ul li { margin-bottom: 8px; }
+  footer ul li a {
+    text-decoration: none; color: #b0d4ff; transition: color 0.3s ease;
+  }
+  footer ul li a:hover { color: #0050FF; }
+  .subscribe input {
+    padding: 10px; border-radius: 8px; border: none;
+    outline: none; width: 200px; margin-right: 8px;
+  }
+  .subscribe button {
+    background: #0050FF; color: white;
+    border: none; padding: 10px 16px;
+    border-radius: 8px; cursor: pointer;
+  }
+  .footer-bar {
+    background: #0b1526; color: #b0d4ff;
+    text-align: center; padding: 16px; font-size: 0.85rem;
+  }
+  @media (max-width: 900px) {
+    .split-container, .oilai-bottom { flex-direction: column; text-align: center; }
+    .oilai-bottom img { width: 100%; max-width: 350px; }
+    .oilai-buttons { align-items: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🛢️ Oil Leak Detection</div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/live">Live Detection</a>
+  </nav>
+  <div class="auth-buttons">
+    <button type="button">Login</button>
+    <button type="button" class="sign-up">Sign Up</button>
+  </div>
+</header>
+<div class="college-header">
+  <h1>Jawaharlal Nehru New College of Engineering, Shivamogga</h1>
+  <h2>Department of Artificial Intelligence and Machine Learning</h2>
+  <h3 class="project-title">AI Based Oil Leak Detection & Monitoring System</h3>
+</div>
+<main>
+  <section class="split-container">
+    <div class="quote-section">
+      <h1>“Detecting the Invisible, Protecting the Planet.”</h1>
+      <p><strong>Oil Leak Detection System</strong> – an AI-driven solution using <b>YOLOv5</b> and <b>Flask</b> to accurately detect and analyze oil spills. It promotes automation, safety, and eco-conscious monitoring.</p>
+      <div class="decor-line"></div>
+      <p class="tagline">🌍 “Where Artificial Intelligence meets Sustainability — detecting what eyes can’t see.”</p>
+    </div>
+    <div class="card">
+      <h2>🛢️ Upload an Image for Detection</h2>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <div class="file-input-wrapper">
+          <input id="file-upload" type="file" name="image" accept="image/*" required />
+        </div>
+        <button type="submit" class="upload-btn"><span>🔎</span> Upload & Detect</button>
+      </form>
+    </div>
+  </section>
+</main>
+<section class="partners-section">
+  <h3>Our Industry Partners</h3>
+  <div class="partners-logos">
+
+    <img src="/static/images/shell.png" alt="Shell" />
+    <img src="/static/images/bp.png" alt="BP" />
+    <img src="/static/images/exxonmobil.png" alt="ExxonMobil" />
+    <img src="/static/images/chevron.png" alt="Chevron" />
+    <img src="/static/images/indian Oil.png" alt="indian Oil" />
+    <img src="/static/images/ongc.png" alt="ONGC" />
+
+  </div>
+</section>
+
+<section class="oilai-bottom">
+  <div class="oilai-bottom-text">
+    <h2>At OilAI,</h2>
+    <p>We empower sustainability through intelligent oil spill detection and eco-aware analytics. Our AI-powered systems integrate vision, automation, and environmental protection for safer industries and cleaner ecosystems.</p>
+    <div class="oilai-buttons">
+      <button>🌱 Sustainable Monitoring</button>
+      <button>🔍 AI-Powered Analysis</button>
+      <button>⚙️ Industrial Integration</button>
+    </div>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/8662/8662116.png" alt="OilAI Illustration">
+</section>
+<section class="stats-section">
+  <h1>500+</h1>
+  <p>Images Detected with AI Precision</p>
+  <div class="user-avatars">
+    <img src="https://randomuser.me/api/portraits/men/1.jpg">
+    <img src="https://randomuser.me/api/portraits/women/2.jpg">
+    <img src="https://randomuser.me/api/portraits/men/3.jpg">
+    <img src="https://randomuser.me/api/portraits/women/4.jpg">
+    <img src="https://randomuser.me/api/portraits/men/5.jpg">
+  </div>
+  <div class="testimonial">
+    “Using the <strong>Oil Leak Detection System</strong>, our team detected early leaks that could have caused severe damage. It's an essential AI innovation for industry sustainability.”<br><br><strong>— SAMANTHA, Environmental Engineer</strong>
+  </div>
+</section>
+
+
+<section class="team-section">
+  <!-- DEVELOPED BY -->
+  <h2 class="team-title">DEVELOPED BY</h2>
+  <div class="dev-grid">
+    <!-- Card 1 -->
+    <div class="profile-card">
+      <img src="/static/images/chiranjeevi.png" class="profile-img">
+      <div class="profile-name">CHIRANJEEVI C</div>
+      <div class="profile-role">Lead Student Developer</div>
+      <div class="profile-desc">Dept. of AIML, JNNCE</div>
+    </div>
+    <!-- Card 2 -->
+    <div class="profile-card">
+      <img src="/static/images/vinayak.png" class="profile-img">
+      <div class="profile-name">VINAYAK R</div>
+      <div class="profile-role">Student Developer</div>
+      <div class="profile-desc">Dept. of AIML, JNNCE</div>
+    </div>
+    <!-- Card 3 (2nd row) -->
+    <div class="profile-card">
+      <img src="/static/images/team_member.png" class="profile-img">
+      <div class="profile-name">KARTHIKA PATEEL S</div>
+      <div class="profile-role">Student Developer</div>
+      <div class="profile-desc">Dept. of AIML, JNNCE</div>
+    </div>
+    <!-- Card 4 (2nd row) -->
+    <div class="profile-card">
+      <img src="/static/images/keethan.png" class="profile-img">
+      <div class="profile-name">KEERTHAN K</div>
+      <div class="profile-role">Student Developer</div>
+      <div class="profile-desc">Dept. of AIML, JNNCE</div>
+    </div>
+  </div>
+  <!-- GUIDED BY -->
+  <h2 class="team-title">GUIDED BY</h2>
+  <div class="guide-row">
+    <div class="profile-card">
+      <img src="/static/images/ashwini_mam.png" class="profile-img">
+      <div class="profile-name">Dr. ASHWINI J.P</div>
+      <div class="profile-role">Assistant Professor</div>
+      <div class="profile-desc">Dept. of AIML, JNNCE</div>
+    </div>
+    <div class="profile-card">
+      <img src="/static/images/chetan_sir.png" class="profile-img">
+      <div class="profile-name">Dr. CHETAN K.R</div>
+      <div class="profile-role">Professor & Head, AIML</div>
+      <div class="profile-desc">JNNCE, Shivamogga</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Project</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">Help & Support</a></li>
+      <li><a href="#">Partner with Us</a></li>
+      <li><a href="#">Community</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Legal</h4>
+    <ul>
+      <li><a href="#">Terms & Conditions</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <div class="subscribe">
+    <h4>Stay Updated</h4>
+    <input type="email" placeholder="Enter your email">
+    <button>Subscribe</button>
+  </div>
+</footer>
+<div class="footer-bar">
+  © 2025 Oil Leak Detection Project | Developed by AIML Dept., JNNC Shivamogga
+</div>
+</body>
+</html>

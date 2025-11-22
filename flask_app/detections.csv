@@ -1,0 +1,19 @@
+timestamp,leak_percent,image_path
+2025-11-13 09:07:52,100.0,flask_results/blackened_image1.png
+2025-11-13 16:47:06,100.0,flask_results/blackened_image1.png
+2025-11-13 18:03:39,100.0,flask_results/blackened_image1.png
+2025-11-13 23:41:48,100.0,flask_results/blackened_image1.png
+2025-11-14 00:26:26,100.0,flask_results/blackened_image1.png
+2025-11-14 15:59:30,100.0,flask_results/blackened_image1.png
+2025-11-15 17:39:35,100.0,flask_results/blackened_image1.png
+2025-11-15 17:42:49,100.0,flask_results/blackened_Leak_iPhone-4-_jpg.rf.64fea16a3de780f01cf92b50282297ac.jpg
+2025-11-15 18:40:51,41.21,flask_results/blackened_img_0009.jpg
+2025-11-15 22:00:32,100.0,flask_results/blackened_image1.png
+2025-11-15 23:24:17,100.0,flask_results/blackened_image1.png
+2025-11-16 00:04:45,100.0,flask_results/blackened_image1.png
+2025-11-16 00:05:49,82.42,flask_results/blackened_img_0009.jpg
+2025-11-16 00:41:07,100.0,flask_results/blackened_image1.png
+2025-11-16 10:59:19,100.0,flask_results/blackened_image1.png
+2025-11-16 22:09:34,12.57,flask_results/blackened_img_0011.jpg
+2025-11-22 15:21:11,100.0,flask_results/blackened_image1.png
+2025-11-22 15:38:53,100.0,flask_results/blackened_image1.png
